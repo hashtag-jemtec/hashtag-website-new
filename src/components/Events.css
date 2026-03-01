@@ -1,0 +1,372 @@
+.events-container {
+  text-align: center;
+  padding: 50px 20px;
+}
+
+.new-page-main-title {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 0.5rem;
+}
+
+.page-subtitle {
+  font-size: 1.25rem;
+  color: #E5E7EB;
+  margin-top: 0;
+  margin-bottom: 4rem;
+}
+
+.events-loading {
+  color: #F3F4F6;
+  font-size: 1.5rem;
+  padding-top: 5rem;
+}
+
+/* ================= GRID ================= */
+
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 3rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.event-card-link {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+}
+
+/* ================= CARD ================= */
+
+.event-card {
+  background: rgba(17, 24, 39, 0);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(255, 255, 255, 0.463);
+  padding: 8px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.2s ease-in-out;
+
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+  border-radius: 12px;
+}
+
+.event-card:hover {
+  transform: translate(-2px, -2px);
+  background: rgba(1, 5, 10, 0.853);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* HEADER */
+
+.event-card-header {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  flex-shrink: 0;
+  border-radius: 6px;
+}
+
+.window-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.window-dots span {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.event-file-name {
+  color: #D1D5DB;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.8rem;
+  margin-left: auto;
+  font-weight: 500;
+}
+
+/* IMAGE */
+
+.event-image-container {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-top: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.event-image {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+/* BODY */
+
+.event-card-body {
+  background: transparent;
+  padding: 1.5rem;
+  text-align: left;
+  margin-top: 8px;
+  border-radius: 4px;
+
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.event-description {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #E5E7EB;
+  margin: 0;
+}
+
+.event-read-more {
+  display: inline-block;
+  width: fit-content;
+  margin-top: 1.5rem;
+
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #F9FAFB;
+  border-radius: 6px;
+  backdrop-filter: blur(5px);
+
+  padding: 10px 20px;
+  font-weight: 600;
+  text-align: center;
+  transition: all 0.2s ease-in-out;
+}
+
+.event-card:hover .event-read-more {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* ================= ADD EVENT BUTTON ================= */
+
+.open-add-event-button {
+  display: inline-block;
+  margin: 2rem auto 0 auto;
+  padding: 0.75rem 1.75rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #F3F4F6;
+  background: rgba(59, 130, 246, 0.8);
+  border: 1px solid rgba(59, 130, 246, 0.6);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.open-add-event-button:hover {
+  background: rgba(59, 130, 246, 1);
+  box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+  transform: translateY(-2px);
+}
+
+/* ================= MODAL ================= */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: rgba(17, 24, 39, 0.95);
+  padding: 2rem;
+  border-radius: 16px;
+  width: 95%;
+  max-width: 600px;
+  border: 1px solid rgba(255,255,255,0.15);
+  backdrop-filter: blur(12px);
+}
+
+/* ================= EVENT FORM ================= */
+
+.add-event-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 2rem;
+  background: rgba(17, 24, 39, 0.85);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  color: #E5E7EB;
+}
+
+.add-event-form input,
+.add-event-form textarea {
+  padding: 0.8rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  background: rgba(30, 41, 55, 0.7);
+  color: #F3F4F6;
+  font-size: 1rem;
+}
+
+.add-event-form input:focus,
+.add-event-form textarea:focus {
+  outline: none;
+  border-color: #3B82F6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+}
+
+/* ================= ADMIN BUTTON ================= */
+
+.admin-btn-container{
+  margin-top: 25px;
+  display: flex;
+  justify-content: center;
+}
+
+.admin-btn{
+  padding: 12px 26px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #020617, #0f172a);
+  color: #e5e7eb;
+  border: 1px solid rgba(255,255,255,0.12);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 15px rgba(0,0,0,0.7);
+  transition: all 0.3s ease;
+}
+
+.admin-btn:hover{
+  transform: scale(1.07);
+  box-shadow: 0 0 25px rgba(239,68,68,0.45);
+}
+
+.admin-logout:hover{
+  box-shadow: 0 0 25px rgba(34,197,94,0.45);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 480px) {
+
+  .event-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .new-page-main-title {
+    font-size: 2.25rem;
+  }
+
+  .open-add-event-button {
+    width: 100%;
+  }
+}
+
+/* ================= CARD FIXED HEIGHT ================= */
+
+.event-card {
+  background: rgba(17, 24, 39, 0);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(255, 255, 255, 0.463);
+  padding: 8px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.2s ease-in-out;
+
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+  border-radius: 12px;
+
+  min-height: 420px; /* 🔥 fixed minimum height */
+}
+
+.event-card:hover {
+  transform: translate(-2px, -2px);
+  background: rgba(1, 5, 10, 0.853);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* ================= BODY ================= */
+
+.event-card-body {
+  background: transparent;
+  padding: 1.5rem;
+  text-align: left;
+  margin-top: 8px;
+  border-radius: 4px;
+
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative; /* required for fade */
+}
+
+/* ================= DESCRIPTION LIMITED ================= */
+
+.event-description {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #E5E7EB;
+  margin: 0;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 2;   /* 🔥 show only 3 lines */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ================= FADE EFFECT ================= */
+
+.event-card-body::after {
+  content: "";
+  position: absolute;
+  bottom: 65px; /* adjust based on button */
+  left: 0;
+  right: 0;
+  height: 40px;
+  pointer-events: none;
+}
+
+/* ================= READ MORE BUTTON ================= */
+
+.event-read-more {
+  display: inline-block;
+  width: fit-content;
+  margin-top: auto; /* 🔥 keeps button at bottom */
+
+  padding: 10px 20px;
+  font-weight: 600;
+  text-align: center;
+  transition: all 0.2s ease-in-out;
+}
+
+.event-card:hover .event-read-more {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.3);
+}
